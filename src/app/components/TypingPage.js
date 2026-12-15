@@ -287,8 +287,8 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
   };
 
   return (
-    <section id="typingPage" className="max-w-5xl mx-auto px-4 py-8 animate-page-settle" aria-label={`Active ${activityLabel.toLowerCase()}`}>
-      <div className="flex flex-col md:flex-row justify-between items-center gap-4 bg-white/95 backdrop-blur border border-slate-200/80 px-6 py-4 rounded-3xl shadow-md mb-6">
+    <section id="typingPage" className="w-full max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-8 py-8 sm:py-10 animate-page-settle" aria-label={`Active ${activityLabel.toLowerCase()}`}>
+      <div className="flex flex-col md:flex-row justify-between items-center gap-4 bg-white/95 backdrop-blur border border-slate-200/80 px-5 sm:px-7 py-5 rounded-3xl shadow-lg mb-6">
         <div className="flex items-center gap-4 w-full md:w-auto">
           <button 
             className="grid w-[38px] h-[34px] place-items-center border border-slate-250 rounded-xl bg-slate-50 hover:bg-slate-100 active:scale-95 transition-all shrink-0" 
@@ -299,7 +299,7 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
           >
             <span className="w-2 h-2 border-l-2 border-b-2 border-slate-650 -rotate-45 translate-x-[1px]"></span>
           </button>
-          <strong id="testTitle" className="text-slate-800 font-black font-mooli text-lg truncate">
+          <strong id="testTitle" className="text-slate-900 font-black font-mooli text-xl sm:text-2xl truncate">
             {`${duration / 60} Min ${activityLabel}`}
           </strong>
         </div>
@@ -308,7 +308,7 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
           <span className="bg-slate-100 text-slate-600 font-mooli text-xs font-bold px-3 py-1.5 rounded-xl border border-slate-200 shrink-0 capitalize">
             {mode} Mode
           </span>
-          <span id="timer" className="text-lg font-bold font-mooli text-theme-dark bg-theme-soft/50 px-4 py-1.5 rounded-xl border border-theme-main/15 shadow-inner shrink-0">
+          <span id="timer" className="text-xl sm:text-2xl font-black font-mooli text-theme-dark bg-theme-soft/60 px-5 py-2 rounded-xl border border-theme-main/15 shadow-inner shrink-0">
             {`${Math.floor(timeLeft / 60)}:${String(timeLeft % 60).padStart(2, "0")}`}
           </span>
           <button 
@@ -332,7 +332,7 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
         </div>
       </div>
 
-      <div className="w-full h-2.5 bg-slate-200/70 rounded-full overflow-hidden mb-8 border border-slate-350/15">
+      <div className="w-full h-3 bg-slate-200/70 rounded-full overflow-hidden mb-8 border border-slate-350/15">
         <div 
           id="progressBar" 
           className="h-full bg-theme-main transition-all duration-300 shadow-sm"
@@ -340,29 +340,29 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 mb-8 items-stretch">
         {/* World info card */}
-        <div className="lg:col-span-1 bg-white/95 backdrop-blur-md border border-slate-200/80 p-6 rounded-3xl shadow-md flex lg:flex-col items-center gap-4 text-left lg:text-center justify-center">
+        <div className="lg:col-span-3 bg-gradient-to-br from-white to-slate-50 border border-slate-200/80 p-5 sm:p-7 rounded-3xl shadow-lg flex lg:flex-col items-center gap-4 lg:gap-6 text-left lg:text-center justify-center min-h-[150px] lg:min-h-[360px]">
           <div 
-            className="w-16 h-16 lg:w-20 lg:h-20 rounded-2xl bg-cover bg-center bg-slate-100 border border-slate-200/80 shadow-inner shrink-0"
+            className="w-20 h-20 sm:w-24 sm:h-24 lg:w-36 lg:h-36 rounded-3xl bg-cover bg-center bg-slate-100 border border-slate-200/80 shadow-inner shrink-0"
             style={{ backgroundImage: 'var(--avatar-image)' }}
           />
           <div className="flex-1 lg:flex-none flex flex-col justify-center min-w-0">
-            <p className="text-xxs uppercase tracking-wider text-slate-400 font-extrabold font-mooli leading-none mb-1">
+            <p className="text-xs uppercase tracking-[0.2em] text-slate-400 font-extrabold font-mooli leading-none mb-2">
               Active World
             </p>
-            <strong id="themeWorldName" className="text-slate-800 font-black font-mooli text-base truncate">
+            <strong id="themeWorldName" className="text-slate-900 font-black font-mooli text-xl sm:text-2xl lg:text-3xl truncate">
               {themeName}
             </strong>
           </div>
         </div>
 
         {/* Core typing block */}
-        <div className="lg:col-span-3 bg-white/95 backdrop-blur-md border-2 border-slate-200/80 rounded-3xl shadow-lg p-6 md:p-8 min-h-[220px] flex flex-col relative overflow-hidden justify-center">
+        <div className="lg:col-span-9 bg-gradient-to-br from-white via-white to-indigo-50/50 backdrop-blur-md border-2 border-indigo-100 rounded-3xl shadow-xl shadow-indigo-950/5 p-5 sm:p-8 lg:p-10 min-h-[360px] sm:min-h-[420px] lg:min-h-[480px] flex flex-col relative overflow-hidden justify-center">
           <section className="quote-display select-none">
             <div 
               id="quoteDisplay" 
-              className="quote-display overflow-y-auto max-h-52 font-mooli text-lg md:text-2xl leading-relaxed text-slate-750 font-semibold pr-2 select-none" 
+              className="quote-display overflow-y-auto max-h-[300px] sm:max-h-[340px] lg:max-h-[360px] font-mooli text-2xl sm:text-3xl lg:text-4xl leading-[1.9] tracking-wide text-slate-700 font-semibold pr-2 select-none" 
               ref={displayRef}
               aria-label="Text to type"
             >
@@ -399,17 +399,17 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
           </section>
 
           {!hasStarted && (
-            <div id="pauseToast" className="absolute inset-0 bg-slate-950/85 backdrop-blur-sm rounded-3xl flex flex-col items-center justify-center text-center p-6 z-10 transition-all">
-              <div className="max-w-xs text-white">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-12 h-12 text-[var(--theme-accent)] mb-4 animate-bounce mx-auto">
+            <div id="pauseToast" className="absolute inset-0 bg-gradient-to-br from-slate-950/95 via-indigo-950/90 to-slate-900/95 backdrop-blur-md rounded-3xl flex flex-col items-center justify-center text-center p-6 sm:p-10 z-10 transition-all">
+              <div className="max-w-md text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-16 h-16 sm:w-20 sm:h-20 text-[var(--theme-accent)] mb-5 animate-bounce mx-auto">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                <p className="font-bold font-mooli text-sm leading-relaxed mb-4">
+                <p className="font-bold font-mooli text-base sm:text-lg leading-relaxed mb-6">
                   The timer starts when you press any key. Type the text as fast as you can.
                 </p>
                 <button 
                   type="button"
-                  className="px-6 py-2.5 bg-white hover:bg-slate-100 text-slate-900 font-black font-mooli text-xs rounded-xl shadow active:scale-95 transition-all"
+                  className="px-8 py-4 bg-gradient-to-r from-cyan-300 to-indigo-200 hover:from-cyan-200 hover:to-indigo-100 text-slate-950 font-black font-mooli text-sm sm:text-base rounded-2xl shadow-xl shadow-black/20 active:scale-95 transition-all"
                   onClick={() => {
                     startTimer();
                     window.focus();
@@ -425,10 +425,10 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
       </div>
 
       {/* Real-time stats display under board */}
-      <div className="grid grid-cols-3 gap-4 max-w-xl mx-auto">
-        <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 py-4 px-5 rounded-2xl shadow-sm text-center flex flex-col justify-center items-center group hover:shadow">
-          <span className="text-xxs font-extrabold font-mooli uppercase tracking-wider text-slate-500 mb-0.5">WPM</span>
-          <strong className="text-xl sm:text-2xl font-black font-mooli text-slate-800">{currentWpm}</strong>
+      <div className="grid grid-cols-3 gap-3 sm:gap-5 max-w-5xl mx-auto">
+        <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 py-5 sm:py-7 px-3 sm:px-6 rounded-2xl sm:rounded-3xl shadow-md text-center flex flex-col justify-center items-center group hover:shadow">
+          <span className="text-xs sm:text-sm font-extrabold font-mooli uppercase tracking-[0.16em] text-slate-500 mb-1">WPM</span>
+          <strong className="text-3xl sm:text-4xl lg:text-5xl font-black font-mooli text-slate-900">{currentWpm}</strong>
         </div>
         <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 py-4 px-5 rounded-2xl shadow-sm text-center flex flex-col justify-center items-center group hover:shadow">
           <span className="text-xxs font-extrabold font-mooli uppercase tracking-wider text-slate-500 mb-0.5">Accuracy</span>
