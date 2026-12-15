@@ -328,22 +328,6 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
         </div>
       </div>
 
-      {/* Live performance metrics at the top for quick glance */}
-      <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl mx-auto mb-5">
-        <div className="rounded-2xl border border-slate-200 bg-white px-2 py-3 sm:py-3.5 text-center shadow-sm">
-          <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">WPM</span>
-          <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentWpm}</strong>
-        </div>
-        <div className="rounded-2xl border border-slate-200 bg-white px-2 py-3 sm:py-3.5 text-center shadow-sm">
-          <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">Accuracy</span>
-          <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentAccuracy}%</strong>
-        </div>
-        <div className="rounded-2xl border border-slate-200 bg-white px-2 py-3 sm:py-3.5 text-center shadow-sm">
-          <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">Score</span>
-          <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentScore}</strong>
-        </div>
-      </div>
-
       {/* Game board */}
       <div className="rounded-[28px] border border-slate-200 bg-white shadow-[0_18px_55px_rgba(15,23,42,0.08)] overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4 border-b border-slate-100 bg-slate-50/80">
@@ -358,9 +342,25 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
               <strong id="themeWorldName" className="block text-slate-800 font-bold font-mooli text-base sm:text-lg truncate">{themeName}</strong>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-1 items-center justify-center gap-2 sm:gap-3 min-w-0">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <div className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-center shadow-sm min-w-[58px]">
+                <span className="block text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider text-slate-400">WPM</span>
+                <strong className="block text-base sm:text-lg leading-tight font-black font-mooli text-slate-900 tabular-nums">{currentWpm}</strong>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-center shadow-sm min-w-[68px]">
+                <span className="block text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider text-slate-400">Accuracy</span>
+                <strong className="block text-base sm:text-lg leading-tight font-black font-mooli text-slate-900 tabular-nums">{currentAccuracy}%</strong>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-center shadow-sm min-w-[62px]">
+                <span className="block text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider text-slate-400">Score</span>
+                <strong className="block text-base sm:text-lg leading-tight font-black font-mooli text-slate-900 tabular-nums">{currentScore}</strong>
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
             <span className="text-xs font-semibold text-slate-400 hidden sm:inline">Time left</span>
-            <span id="timer" className="tabular-nums rounded-2xl bg-slate-900 text-white px-4 py-2 text-xl sm:text-2xl font-black font-mooli tracking-wider shadow-sm">
+            <span id="timer" className="tabular-nums rounded-2xl bg-slate-900 text-white px-3 sm:px-4 py-2 text-lg sm:text-2xl font-black font-mooli tracking-wider shadow-sm">
               {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, "0")}
             </span>
           </div>
