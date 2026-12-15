@@ -287,156 +287,144 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
   };
 
   return (
-    <section id="typingPage" className="w-full max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-8 py-8 sm:py-10 animate-page-settle" aria-label={`Active ${activityLabel.toLowerCase()}`}>
-      <div className="flex flex-col md:flex-row justify-between items-center gap-4 bg-white/95 backdrop-blur border border-slate-200/80 px-5 sm:px-7 py-5 rounded-3xl shadow-lg mb-6">
-        <div className="flex items-center gap-4 w-full md:w-auto">
-          <button 
-            className="grid w-[38px] h-[34px] place-items-center border border-slate-250 rounded-xl bg-slate-50 hover:bg-slate-100 active:scale-95 transition-all shrink-0" 
-            type="button" 
-            onClick={onBackToTests} 
+    <section id="typingPage" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-10 animate-page-settle" aria-label={`Active ${activityLabel.toLowerCase()}`}>
+      {/* Compact session header */}
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            className="grid w-10 h-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors shrink-0"
+            type="button"
+            onClick={onBackToTests}
             onKeyDown={(e) => e.stopPropagation()}
             aria-label="Back to tests"
           >
-            <span className="w-2 h-2 border-l-2 border-b-2 border-slate-650 -rotate-45 translate-x-[1px]"></span>
+            <span className="w-2 h-2 border-l-2 border-b-2 border-current -rotate-45 translate-x-[1px]" />
           </button>
-          <strong id="testTitle" className="text-slate-900 font-black font-mooli text-xl sm:text-2xl truncate">
-            {`${duration / 60} Min ${activityLabel}`}
-          </strong>
-        </div>
-
-        <div className="flex items-center gap-3 w-full md:w-auto justify-end">
-          <span className="bg-slate-100 text-slate-600 font-mooli text-xs font-bold px-3 py-1.5 rounded-xl border border-slate-200 shrink-0 capitalize">
-            {mode} Mode
-          </span>
-          <span id="timer" className="text-xl sm:text-2xl font-black font-mooli text-theme-dark bg-theme-soft/60 px-5 py-2 rounded-xl border border-theme-main/15 shadow-inner shrink-0">
-            {`${Math.floor(timeLeft / 60)}:${String(timeLeft % 60).padStart(2, "0")}`}
-          </span>
-          <button 
-            id="redoBtn" 
-            className="px-4 py-1.5 rounded-xl font-bold font-mooli text-xs text-slate-700 bg-white hover:bg-slate-50 border border-slate-250 active:scale-95 transition-all shrink-0"
-            type="button" 
-            onClick={() => resetTest(true)}
-            onKeyDown={(e) => e.stopPropagation()}
-          >
-            Redo
-          </button>
-          <button 
-            id="soundToggleBtn" 
-            className="px-4 py-1.5 rounded-xl font-bold font-mooli text-xs text-white bg-theme-main hover:bg-theme-main/90 border border-transparent shadow-sm active:scale-95 transition-all shrink-0"
-            type="button" 
-            onClick={handleSoundToggle}
-            onKeyDown={(e) => e.stopPropagation()}
-          >
-            {selectedSound === "off" ? "Sounds Off" : "Sounds On"}
-          </button>
-        </div>
-      </div>
-
-      <div className="w-full h-3 bg-slate-200/70 rounded-full overflow-hidden mb-8 border border-slate-350/15">
-        <div 
-          id="progressBar" 
-          className="h-full bg-theme-main transition-all duration-300 shadow-sm"
-          style={{ width: `${currentProgress}%` }}
-        />
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 mb-8 items-stretch">
-        {/* World info card */}
-        <div className="lg:col-span-3 bg-gradient-to-br from-white to-slate-50 border border-slate-200/80 p-5 sm:p-7 rounded-3xl shadow-lg flex lg:flex-col items-center gap-4 lg:gap-6 text-left lg:text-center justify-center min-h-[150px] lg:min-h-[360px]">
-          <div 
-            className="w-20 h-20 sm:w-24 sm:h-24 lg:w-36 lg:h-36 rounded-3xl bg-cover bg-center bg-slate-100 border border-slate-200/80 shadow-inner shrink-0"
-            style={{ backgroundImage: 'var(--avatar-image)' }}
-          />
-          <div className="flex-1 lg:flex-none flex flex-col justify-center min-w-0">
-            <p className="text-xs uppercase tracking-[0.2em] text-slate-400 font-extrabold font-mooli leading-none mb-2">
-              Active World
-            </p>
-            <strong id="themeWorldName" className="text-slate-900 font-black font-mooli text-xl sm:text-2xl lg:text-3xl truncate">
-              {themeName}
+          <div className="min-w-0">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">Typing session</p>
+            <strong id="testTitle" className="block text-slate-900 font-black font-mooli text-lg sm:text-xl truncate">
+              {duration / 60} Min {activityLabel}
             </strong>
           </div>
         </div>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <span className="rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 px-3 py-1.5 text-xs font-bold capitalize">{mode} mode</span>
+          <button
+            id="redoBtn"
+            className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition-colors"
+            type="button"
+            onClick={() => resetTest(true)}
+            onKeyDown={(e) => e.stopPropagation()}
+          >Redo</button>
+          <button
+            id="soundToggleBtn"
+            className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition-colors"
+            type="button"
+            onClick={handleSoundToggle}
+            onKeyDown={(e) => e.stopPropagation()}
+          >{selectedSound === "off" ? "Sound off" : "Sound on"}</button>
+        </div>
+      </div>
 
-        {/* Core typing block */}
-        <div className="lg:col-span-9 bg-gradient-to-br from-white via-white to-indigo-50/50 backdrop-blur-md border-2 border-indigo-100 rounded-3xl shadow-xl shadow-indigo-950/5 p-5 sm:p-8 lg:p-10 min-h-[360px] sm:min-h-[420px] lg:min-h-[480px] flex flex-col relative overflow-hidden justify-center">
-          <section className="quote-display select-none">
-            <div 
-              id="quoteDisplay" 
-              className="quote-display overflow-y-auto max-h-[300px] sm:max-h-[340px] lg:max-h-[360px] font-mooli text-2xl sm:text-3xl lg:text-4xl leading-[1.9] tracking-wide text-slate-700 font-semibold pr-2 select-none" 
-              ref={displayRef}
-              aria-label="Text to type"
-            >
-              {/* Render completed lines */}
-              {completedLines.map((line, lineIdx) => (
-                <div key={lineIdx} className="mb-2">
-                  {line.split("").map((char, charIdx) => (
-                    <span key={charIdx} className="text-emerald-500 font-black tracking-wide border-b border-transparent">
-                      {char}
-                    </span>
-                  ))}
-                </div>
-              ))}
-
-              {/* Render active line */}
-              <div className="leading-relaxed">
-                {currentSentence.split("").map((char, charIdx) => {
-                  let charStyle = "text-slate-400 font-bold border-b border-transparent";
-                  if (charIdx < currentIndex) {
-                    charStyle = "text-emerald-500 font-black border-b border-transparent";
-                  } else if (charIdx === currentIndex) {
-                    charStyle = hasCurrentError 
-                      ? "text-rose-600 font-black bg-rose-100 px-0.5 rounded border-b-2 border-rose-500 animate-pulse" 
-                      : "text-theme-dark font-black bg-theme-soft/50 px-0.5 rounded border-b-2 border-theme-main animate-pulse";
-                  }
-                  return (
-                    <span key={charIdx} className={charStyle}>
-                      {char}
-                    </span>
-                  );
-                })}
-              </div>
+      {/* Game board */}
+      <div className="rounded-[28px] border border-slate-200 bg-white shadow-[0_18px_55px_rgba(15,23,42,0.08)] overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4 border-b border-slate-100 bg-slate-50/80">
+          <div className="flex items-center gap-3 min-w-0">
+            <div
+              className="w-11 h-11 rounded-2xl bg-cover bg-center bg-indigo-50 border border-white shadow-sm shrink-0"
+              style={{ backgroundImage: "var(--avatar-image)" }}
+              aria-hidden="true"
+            />
+            <div className="min-w-0">
+              <p className="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-slate-400 font-extrabold">Active world</p>
+              <strong id="themeWorldName" className="block text-slate-800 font-bold font-mooli text-base sm:text-lg truncate">{themeName}</strong>
             </div>
-          </section>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-semibold text-slate-400 hidden sm:inline">Time left</span>
+            <span id="timer" className="tabular-nums rounded-2xl bg-slate-900 text-white px-4 py-2 text-xl sm:text-2xl font-black font-mooli tracking-wider shadow-sm">
+              {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, "0")}
+            </span>
+          </div>
+        </div>
+
+        <div className="h-1.5 bg-slate-100">
+          <div id="progressBar" className="h-full bg-theme-main transition-all duration-300" style={{ width: `${currentProgress}%` }} />
+        </div>
+
+        <div className="relative min-h-[330px] sm:min-h-[390px] lg:min-h-[420px] px-5 sm:px-10 lg:px-14 py-9 sm:py-12 flex flex-col justify-center bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-50/70 via-white to-white">
+          <div className="max-w-4xl w-full mx-auto">
+            <div className="flex items-center justify-between gap-3 mb-6">
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-400">Your passage</span>
+              <span className="text-xs text-slate-400 font-medium">Type the highlighted character next</span>
+            </div>
+            <section className="quote-display select-none">
+              <div
+                id="quoteDisplay"
+                className="quote-display overflow-y-auto max-h-[270px] sm:max-h-[300px] font-mooli text-[23px] sm:text-[28px] lg:text-[32px] leading-[1.85] tracking-[0.015em] text-slate-500 font-medium pr-2 select-none"
+                ref={displayRef}
+                aria-label="Text to type"
+              >
+                {completedLines.map((line, lineIdx) => (
+                  <div key={lineIdx} className="mb-2">
+                    {line.split("").map((char, charIdx) => (
+                      <span key={charIdx} className="text-emerald-600 font-semibold">{char}</span>
+                    ))}
+                  </div>
+                ))}
+                <div className="leading-relaxed">
+                  {currentSentence.split("").map((char, charIdx) => {
+                    let charStyle = "text-slate-400 font-medium";
+                    if (charIdx < currentIndex) {
+                      charStyle = "text-emerald-600 font-semibold";
+                    } else if (charIdx === currentIndex) {
+                      charStyle = hasCurrentError
+                        ? "text-rose-700 font-bold bg-rose-100 rounded-md ring-2 ring-rose-200"
+                        : "text-indigo-950 font-bold bg-indigo-100 rounded-md ring-2 ring-indigo-200";
+                    }
+                    return <span key={charIdx} className={charStyle}>{char}</span>;
+                  })}
+                </div>
+              </div>
+            </section>
+          </div>
 
           {!hasStarted && (
-            <div id="pauseToast" className="absolute inset-0 bg-gradient-to-br from-slate-950/95 via-indigo-950/90 to-slate-900/95 backdrop-blur-md rounded-3xl flex flex-col items-center justify-center text-center p-6 sm:p-10 z-10 transition-all">
-              <div className="max-w-md text-white">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-16 h-16 sm:w-20 sm:h-20 text-[var(--theme-accent)] mb-5 animate-bounce mx-auto">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <p className="font-bold font-mooli text-base sm:text-lg leading-relaxed mb-6">
-                  The timer starts when you press any key. Type the text as fast as you can.
-                </p>
-                <button 
+            <div id="pauseToast" className="absolute inset-0 z-10 flex items-center justify-center bg-white/75 backdrop-blur-[3px] px-5 py-8">
+              <div className="w-full max-w-sm rounded-3xl border border-white bg-white/95 shadow-[0_18px_60px_rgba(30,41,59,0.16)] px-6 sm:px-8 py-7 text-center">
+                <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-indigo-50 text-indigo-600">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-6 w-6">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6l4 2m5-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                  </svg>
+                </div>
+                <h2 className="text-xl font-black text-slate-900 font-mooli mb-2">Ready when you are</h2>
+                <p className="text-sm leading-6 text-slate-500 mb-5">Your timer starts with your first key. Focus on the text and find your rhythm.</p>
+                <button
                   type="button"
-                  className="px-8 py-4 bg-gradient-to-r from-cyan-300 to-indigo-200 hover:from-cyan-200 hover:to-indigo-100 text-slate-950 font-black font-mooli text-sm sm:text-base rounded-2xl shadow-xl shadow-black/20 active:scale-95 transition-all"
-                  onClick={() => {
-                    startTimer();
-                    window.focus();
-                  }}
+                  className="w-full rounded-xl bg-slate-900 hover:bg-indigo-700 text-white font-bold text-sm px-6 py-3.5 shadow-md shadow-slate-900/10 transition-colors active:scale-[0.98]"
+                  onClick={() => { startTimer(); window.focus(); }}
                   onKeyDown={(e) => e.stopPropagation()}
-                >
-                  Ready to Start!
-                </button>
+                >Start practice</button>
+                <p className="mt-3 text-[11px] font-medium text-slate-400">Or simply press any key to begin</p>
               </div>
             </div>
           )}
         </div>
       </div>
 
-      {/* Real-time stats display under board */}
-      <div className="grid grid-cols-3 gap-3 sm:gap-5 max-w-5xl mx-auto">
-        <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 py-5 sm:py-7 px-3 sm:px-6 rounded-2xl sm:rounded-3xl shadow-md text-center flex flex-col justify-center items-center group hover:shadow">
-          <span className="text-xs sm:text-sm font-extrabold font-mooli uppercase tracking-[0.16em] text-slate-500 mb-1">WPM</span>
-          <strong className="text-3xl sm:text-4xl lg:text-5xl font-black font-mooli text-slate-900">{currentWpm}</strong>
+      {/* Quiet, glanceable performance metrics */}
+      <div className="grid grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto mt-5">
+        <div className="rounded-2xl border border-slate-200 bg-white px-3 py-4 sm:py-5 text-center shadow-sm">
+          <span className="block text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] text-slate-400 mb-1">WPM</span>
+          <strong className="block text-2xl sm:text-3xl font-black font-mooli text-slate-900 tabular-nums">{currentWpm}</strong>
         </div>
-        <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 py-4 px-5 rounded-2xl shadow-sm text-center flex flex-col justify-center items-center group hover:shadow">
-          <span className="text-xxs font-extrabold font-mooli uppercase tracking-wider text-slate-500 mb-0.5">Accuracy</span>
-          <strong className="text-xl sm:text-2xl font-black font-mooli text-slate-800">{currentAccuracy}%</strong>
+        <div className="rounded-2xl border border-slate-200 bg-white px-3 py-4 sm:py-5 text-center shadow-sm">
+          <span className="block text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] text-slate-400 mb-1">Accuracy</span>
+          <strong className="block text-2xl sm:text-3xl font-black font-mooli text-slate-900 tabular-nums">{currentAccuracy}%</strong>
         </div>
-        <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 py-4 px-5 rounded-2xl shadow-sm text-center flex flex-col justify-center items-center group hover:shadow">
-          <span className="text-xxs font-extrabold font-mooli uppercase tracking-wider text-slate-500 mb-0.5">Score</span>
-          <strong className="text-xl sm:text-2xl font-black font-mooli text-slate-800">{currentScore}</strong>
+        <div className="rounded-2xl border border-slate-200 bg-white px-3 py-4 sm:py-5 text-center shadow-sm">
+          <span className="block text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] text-slate-400 mb-1">Score</span>
+          <strong className="block text-2xl sm:text-3xl font-black font-mooli text-slate-900 tabular-nums">{currentScore}</strong>
         </div>
       </div>
     </section>
