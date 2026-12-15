@@ -14,6 +14,7 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
   } = useTheme();
 
   const themeName = themeData[selectedTheme]?.name || "Princess Castle";
+  const [isPadDark, setIsPadDark] = useState(false);
 
   // Active sentence configurations
   const sentenceList = sentenceOverrides?.length ? sentenceOverrides : (sentences[mode] || sentences.easy);
@@ -287,7 +288,7 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
   };
 
   return (
-    <section id="typingPage" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-10 animate-page-settle" aria-label={`Active ${activityLabel.toLowerCase()}`}>
+    <section id="typingPage" className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-7 sm:pt-10 pb-28 animate-page-settle" aria-label={`Active ${activityLabel.toLowerCase()}`}>
       {/* Compact session header */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
         <div className="flex items-center gap-3 min-w-0">
@@ -307,8 +308,9 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
             </strong>
           </div>
         </div>
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <span className="rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 px-3 py-1.5 text-xs font-bold capitalize">{mode} mode</span>
+          <button type="button" onClick={() => setIsPadDark((value) => !value)} aria-pressed={isPadDark} className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition-colors">{isPadDark ? "☀ Light pad" : "☾ Dark pad"}</button>
           <button
             id="redoBtn"
             className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition-colors"
@@ -352,35 +354,35 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
           <div id="progressBar" className="h-full bg-theme-main transition-all duration-300" style={{ width: `${currentProgress}%` }} />
         </div>
 
-        <div className="relative min-h-[330px] sm:min-h-[390px] lg:min-h-[420px] px-5 sm:px-10 lg:px-14 py-9 sm:py-12 flex flex-col justify-center bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-50/70 via-white to-white">
+        <div className={`relative min-h-[330px] sm:min-h-[390px] lg:min-h-[420px] px-5 sm:px-10 lg:px-14 py-9 sm:py-12 flex flex-col justify-center transition-colors duration-200 ${isPadDark ? "bg-slate-950" : "bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-50/70 via-white to-white"}`}>
           <div className="max-w-4xl w-full mx-auto">
             <div className="flex items-center justify-between gap-3 mb-6">
-              <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-400">Your passage</span>
-              <span className="text-xs text-slate-400 font-medium">Type the highlighted character next</span>
+              <span className={`text-[11px] font-extrabold uppercase tracking-[0.18em] ${isPadDark ? "text-slate-500" : "text-slate-400"}`}>Your passage</span>
+              <span className={`text-xs font-medium ${isPadDark ? "text-slate-500" : "text-slate-400"}`}>Type the highlighted character next</span>
             </div>
             <section className="quote-display select-none">
               <div
                 id="quoteDisplay"
-                className="quote-display overflow-y-auto max-h-[270px] sm:max-h-[300px] font-mooli text-[23px] sm:text-[28px] lg:text-[32px] leading-[1.85] tracking-[0.015em] text-slate-500 font-medium pr-2 select-none"
+                className={`quote-display overflow-y-auto max-h-[270px] sm:max-h-[300px] font-mooli text-[23px] sm:text-[28px] lg:text-[32px] leading-[1.85] tracking-[0.015em] font-medium pr-2 select-none ${isPadDark ? "text-slate-300" : "text-slate-500"}`}
                 ref={displayRef}
                 aria-label="Text to type"
               >
                 {completedLines.map((line, lineIdx) => (
                   <div key={lineIdx} className="mb-2">
                     {line.split("").map((char, charIdx) => (
-                      <span key={charIdx} className="text-emerald-600 font-semibold">{char}</span>
+                      <span key={charIdx} className={isPadDark ? "text-emerald-400 font-semibold" : "text-emerald-600 font-semibold"}>{char}</span>
                     ))}
                   </div>
                 ))}
                 <div className="leading-relaxed">
                   {currentSentence.split("").map((char, charIdx) => {
-                    let charStyle = "text-slate-400 font-medium";
+                    let charStyle = isPadDark ? "text-slate-500 font-medium" : "text-slate-400 font-medium";
                     if (charIdx < currentIndex) {
-                      charStyle = "text-emerald-600 font-semibold";
+                      charStyle = isPadDark ? "text-emerald-400 font-semibold" : "text-emerald-600 font-semibold";
                     } else if (charIdx === currentIndex) {
                       charStyle = hasCurrentError
-                        ? "text-rose-700 font-bold bg-rose-100 rounded-md ring-2 ring-rose-200"
-                        : "text-indigo-950 font-bold bg-indigo-100 rounded-md ring-2 ring-indigo-200";
+                        ? "text-rose-200 font-bold bg-rose-950 rounded-md ring-2 ring-rose-500"
+                        : isPadDark ? "text-white font-bold bg-indigo-700 rounded-md ring-2 ring-indigo-400" : "text-indigo-950 font-bold bg-indigo-100 rounded-md ring-2 ring-indigo-200";
                     }
                     return <span key={charIdx} className={charStyle}>{char}</span>;
                   })}
@@ -390,41 +392,43 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
           </div>
 
           {!hasStarted && (
-            <div id="pauseToast" className="absolute inset-0 z-10 flex items-center justify-center bg-white/75 backdrop-blur-[3px] px-5 py-8">
-              <div className="w-full max-w-sm rounded-3xl border border-white bg-white/95 shadow-[0_18px_60px_rgba(30,41,59,0.16)] px-6 sm:px-8 py-7 text-center">
+            <div id="pauseToast" className={`absolute inset-0 z-10 flex items-center justify-center backdrop-blur-[3px] px-5 py-8 ${isPadDark ? "bg-slate-950/75" : "bg-white/75"}`}>
+              <div className={`w-full max-w-sm rounded-3xl border px-6 sm:px-8 py-7 text-center shadow-[0_18px_60px_rgba(30,41,59,0.16)] ${isPadDark ? "border-slate-700 bg-slate-900" : "border-white bg-white/95"}`}>
                 <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-indigo-50 text-indigo-600">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-6 w-6">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6l4 2m5-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                   </svg>
                 </div>
-                <h2 className="text-xl font-black text-slate-900 font-mooli mb-2">Ready when you are</h2>
-                <p className="text-sm leading-6 text-slate-500 mb-5">Press any key or select Start practice to begin. Focus on the text and find your rhythm.</p>
+                <h2 className={`text-xl font-black font-mooli mb-2 ${isPadDark ? "text-white" : "text-slate-900"}`}>Ready when you are</h2>
+                <p className={`text-sm leading-6 mb-5 ${isPadDark ? "text-slate-300" : "text-slate-500"}`}>Press any key or select Start practice to begin. Focus on the text and find your rhythm.</p>
                 <button
                   type="button"
                   className="w-full rounded-xl bg-slate-900 hover:bg-indigo-700 text-white font-bold text-sm px-6 py-3.5 shadow-md shadow-slate-900/10 transition-colors active:scale-[0.98]"
                   onClick={() => { startTimer(); window.focus(); }}
                   onKeyDown={(e) => e.stopPropagation()}
                 >Start practice</button>
-                <p className="mt-3 text-[11px] font-medium text-slate-400">Or simply press any key to begin</p>
+                <p className={`mt-3 text-[11px] font-medium ${isPadDark ? "text-slate-500" : "text-slate-400"}`}>Or simply press any key to begin</p>
               </div>
             </div>
           )}
         </div>
       </div>
 
-      {/* Quiet, glanceable performance metrics */}
-      <div className="grid grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto mt-5">
-        <div className="rounded-2xl border border-slate-200 bg-white px-3 py-4 sm:py-5 text-center shadow-sm">
-          <span className="block text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] text-slate-400 mb-1">WPM</span>
-          <strong className="block text-2xl sm:text-3xl font-black font-mooli text-slate-900 tabular-nums">{currentWpm}</strong>
-        </div>
-        <div className="rounded-2xl border border-slate-200 bg-white px-3 py-4 sm:py-5 text-center shadow-sm">
-          <span className="block text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] text-slate-400 mb-1">Accuracy</span>
-          <strong className="block text-2xl sm:text-3xl font-black font-mooli text-slate-900 tabular-nums">{currentAccuracy}%</strong>
-        </div>
-        <div className="rounded-2xl border border-slate-200 bg-white px-3 py-4 sm:py-5 text-center shadow-sm">
-          <span className="block text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] text-slate-400 mb-1">Score</span>
-          <strong className="block text-2xl sm:text-3xl font-black font-mooli text-slate-900 tabular-nums">{currentScore}</strong>
+      {/* Always-visible live stats dock */}
+      <div className="fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-2 pointer-events-none">
+        <div className="pointer-events-auto grid grid-cols-3 gap-2 sm:gap-3 max-w-xl mx-auto rounded-2xl border border-slate-200/80 bg-white/95 backdrop-blur-xl p-2 sm:p-3 shadow-[0_-8px_35px_rgba(15,23,42,0.10)]">
+          <div className="rounded-xl bg-slate-50 px-2 py-2 sm:py-2.5 text-center">
+            <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">WPM</span>
+            <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentWpm}</strong>
+          </div>
+          <div className="rounded-xl bg-slate-50 px-2 py-2 sm:py-2.5 text-center">
+            <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">Accuracy</span>
+            <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentAccuracy}%</strong>
+          </div>
+          <div className="rounded-xl bg-slate-50 px-2 py-2 sm:py-2.5 text-center">
+            <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">Score</span>
+            <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentScore}</strong>
+          </div>
         </div>
       </div>
     </section>
