@@ -394,42 +394,70 @@ For children and teens, age alone does not determine a useful target. Classroom 
   },
   {
     slug: "common-typing-mistakes-to-avoid",
-    title: "Common Typing Mistakes: How to Spot and Practise Them",
-    description: "Identify common typing habits that interrupt practice, from rushing and repeated key errors to awkward reaches, and choose a focused correction.",
+    title: "7 Common Typing Mistakes (And How to Fix Them)",
+    description: "Making frequent typing errors? Learn 7 common typing mistakes, from looking down and wrong finger placement to rushing, plus practical fixes and a simple practice routine.",
     publishedAt: "2026-02-10",
-    updatedAt: "2026-10-18",
-    readTime: "4 min read",
+    updatedAt: "2026-12-15",
+    readTime: "5 min read",
     category: "Error Correction",
-    excerpt: "A useful fix starts by identifying the repeated error. Slow the drill, practise the specific movement, and check whether the same mistake returns.",
+    excerpt: "Small habits can make typing slower and less accurate. Spot the mistake that keeps repeating, practise its cause, and retest under the same conditions.",
     sections: [
       {
-        heading: "Mistake 1: rushing after an error",
-        content: `A wrong key can lead to more mistakes if you try to recover by speeding up. Pause briefly, use the test's correction method, and return to a controlled pace. The [accuracy guide](/blog/how-to-improve-typing-accuracy) explains how to review repeat errors.`
+        heading: "The fastest way to fix a typing mistake",
+        content: "Do not try to correct every habit at once. Take a short [typing test](/typing-test), notice where you hesitate or make repeated errors, and choose one issue for your next practice session. A useful correction has three parts: identify the pattern, practise the movement slowly, and check whether the same error appears again.\n\nYour goal is controlled, comfortable typing—not a perfect score on every attempt. Compare WPM and accuracy together, and use similar test lengths when you retest."
       },
       {
-        heading: "Mistake 2: practising only familiar letters",
-        content: `If a test contains only comfortable words, it may not expose the keys you avoid. Add one unfamiliar row or punctuation pattern at a time with [targeted practice drills](/typing-practice). Do not mix every difficult key into a single beginner exercise.`
+        heading: "1. Looking down at the keyboard for every key",
+        content: "Frequently moving your eyes between the screen and keyboard interrupts your reading rhythm. It can also make it harder to notice the next word before you finish the current one.\n\n**How to fix it:** Start with the home row. Find the small raised markers on F and J, place your index fingers there, and rest the other fingers on the neighboring keys. Practise a short sequence before moving to a full passage. If you lose your position, pause and reset by touch instead of rushing.\n\nTry the [beginner touch-typing guide](/blog/touch-typing-for-beginners) before moving to the [keyboard-row practice drills](/typing-practice)."
       },
       {
-        heading: "Mistake 3: reaching with a tense or awkward hand",
-        content: `Notice whether you twist your wrist, lift your shoulder, or stretch repeatedly to reach a key. Reposition the keyboard or slow the exercise so you can make a comfortable reach. OSHA's [keyboard guidance](https://www.osha.gov/etools/computer-workstations/components/keyboards/) recommends considering keyboard placement and neutral wrist alignment. This is general workstation guidance, not a diagnosis.`
+        heading: "2. Using the wrong fingers or reaching awkwardly",
+        content: "Using whichever finger is closest may feel quick at first, but repeated long reaches can make your hand position inconsistent. You may also hit a neighboring key when your fingers start from a different place each time.\n\n**How to fix it:** Return to the home row after reaching for another key. Practise one unfamiliar key or row at a time, then combine it with a few familiar letters. Use the [QWERTY keyboard guide](/blog/qwerty-keyboard-guide) to review the layout. Choose movements that feel comfortable for your hands; finger assignments are a practice guide, not a reason to force a painful reach."
       },
       {
-        heading: "Mistake 4: changing too many things at once",
-        content: `Changing keyboard, posture, test difficulty, and speed target together makes it hard to tell what helped. Keep most conditions the same and choose one practice focus for a session.`
+        heading: "3. Chasing speed before building accuracy",
+        content: "Trying to beat your previous WPM on every run can lead to rushed keystrokes, skipped spaces, and repeated corrections. A higher speed number is not automatically a better result if the text contains more errors.\n\n**How to fix it:** Slow down until you can type the passage with fewer interruptions. Once your keystrokes feel controlled, increase your pace gradually and keep checking accuracy. Read [WPM vs. accuracy](/blog/wpm-vs-accuracy-what-matters-more) to understand why both measures matter."
       },
       {
-        heading: "Mistake 5: treating every score as a verdict",
-        content: `A single WPM result can vary with the text and test length. Keep a simple log and look for repeated patterns across comparable runs. See [how to choose a useful WPM goal](/blog/what-is-a-good-typing-speed).`
+        heading: "4. Repeating mistakes without reviewing them",
+        content: "Repeating a full test without noticing which keys caused errors can reinforce the same weak movement. A final WPM score alone does not tell you whether the problem was a neighboring key, an omitted space, punctuation, or rushing.\n\n**How to fix it:** After a run, write down one or two patterns you noticed. Practise those keys or letter combinations in a short drill, then return to a timed test. If the same errors keep appearing, use the [typing accuracy guide](/blog/how-to-improve-typing-accuracy) for a more focused approach."
+      },
+      {
+        heading: "5. Practising only familiar words and letters",
+        content: "If every practice passage contains the same comfortable words, you may avoid the keys and transitions that slow you down. Numbers, capital letters, punctuation, and less familiar letter combinations can expose gaps that a simple passage does not.\n\n**How to fix it:** Add one new challenge at a time. Practise a different keyboard row, then try a short sentence with capitals or punctuation. Do not combine every difficult key in one beginner drill. Choose a matching [typing practice exercise](/typing-practice) and increase the variety as the movements become familiar."
+      },
+      {
+        heading: "6. Typing with tense hands or an uncomfortable setup",
+        content: "Raised shoulders, bent wrists, or a keyboard placed too far away can make practice uncomfortable and distract you from the text. Do not treat discomfort as something you need to push through.\n\n**How to fix it:** Place the keyboard directly in front of you, keep your shoulders relaxed, and aim for wrists that stay in line with your forearms. Adjust your chair or keyboard position if you have to reach or bend sharply. OSHA's [computer workstation keyboard guidance](https://www.osha.gov/etools/computer-workstations/components/keyboards/) explains keyboard placement and neutral wrist alignment. This is general workstation guidance, not a diagnosis."
+      },
+      {
+        heading: "7. Changing too many practice conditions at once",
+        content: "If you switch keyboard, passage difficulty, duration, posture, and speed target together, it becomes difficult to tell which change helped. A one-off result can also vary simply because the passage was different.\n\n**How to fix it:** Keep most conditions steady while you work on one skill. Use the same test duration and a similar passage when comparing results. Record the date, WPM, accuracy, and the drill you practised so you can look for a pattern across several sessions."
+      },
+      {
+        heading: "A simple 10-minute routine to correct typing habits",
+        content: "Use this short routine when you are not sure what to practise next:\n\n1. **Minutes 1-2 — Check your baseline.** Take a short [typing test](/typing-test) and note WPM and accuracy.\n2. **Minutes 3-5 — Isolate one problem.** Choose a key row, repeated letter pair, space, or punctuation pattern that caused hesitation.\n3. **Minutes 6-8 — Practise deliberately.** Use a matching [typing drill](/typing-practice) and focus on smooth, comfortable keystrokes.\n4. **Minutes 9-10 — Retest.** Use a similar duration and compare both WPM and accuracy. Keep the drill if the same error still appears; change only one thing at a time.\n\nA short focused session is easier to review than a long session where you try to fix everything at once."
       }
     ],
     faqs: [
       {
-        question: "What should I do when I keep hitting a neighboring key?",
-        answer: "Slow down and practise the key's reach in a short row drill. Check where your hand starts and whether the movement feels comfortable before returning to a timed test."
+        question: "What is the most common typing mistake?",
+        answer: "There is no single mistake that is most common for every typist. Looking down frequently, inconsistent finger placement, rushing, and repeating errors without reviewing them are useful habits to check first. Your own test and practice notes can show which one affects you most."
+      },
+      {
+        question: "How can I stop making typing mistakes?",
+        answer: "Identify the keys or patterns that cause repeated errors, practise them slowly in a short drill, and retest under similar conditions. Keep your hands comfortable and monitor accuracy as well as WPM."
+      },
+      {
+        question: "Should I type slowly to improve accuracy?",
+        answer: "If rushing is causing errors, temporarily reduce your pace so you can practise deliberate keystrokes. Increase speed gradually when the movement feels controlled, and check whether accuracy stays steady."
+      },
+      {
+        question: "How often should I practise typing?",
+        answer: "Choose a short routine you can repeat consistently. Focus each session on one specific skill, and compare results using a similar test duration and passage difficulty."
       }
     ],
-    relatedSlugs: ["how-to-improve-typing-accuracy", "qwerty-keyboard-guide", "daily-typing-exercises-for-beginners"]
+    relatedSlugs: ["how-to-improve-typing-accuracy","qwerty-keyboard-guide","daily-typing-exercises-for-beginners"]
   },
   {
     slug: "average-typing-speed-by-age",
