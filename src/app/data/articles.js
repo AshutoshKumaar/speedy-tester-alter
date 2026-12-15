@@ -33,7 +33,7 @@ Looking ahead in the text can help you prepare for the next word, but it is a sk
       {
         heading: "Make the setup comfortable",
         content: `Keep the keyboard in front of you, shoulders relaxed, and wrists in a neutral line with your forearms. Adjust the chair or keyboard height if you have to bend your wrists to reach the keys. OSHA's [computer workstation keyboard guidance](https://www.osha.gov/etools/computer-workstations/components/keyboards/) describes these positioning considerations. Stop and reassess if typing causes persistent discomfort.`
-      }
+      },
       {
         heading: "Find the exact reason your WPM is not increasing",
         content: "A typing score is an outcome, not a diagnosis. Two people can record the same WPM for completely different reasons: one may know the keyboard but pause between words, while another may type continuously but lose time correcting errors. Review a test with these questions:\n\n- **Where do pauses happen?** Notice whether they occur before unfamiliar letters, capital letters, punctuation, or longer words.\n- **What happens after an error?** Do you stop, press Backspace repeatedly, or rush to catch up?\n- **Does your pace change near the end?** A fast opening followed by a slower finish may mean you are sprinting instead of using a sustainable rhythm.\n- **Are the same keys involved?** Repeated trouble with one row or letter pair is a better practice target than a vague goal to type faster.\n\nChoose one pattern and practise it separately. For example, if capital letters interrupt your flow, type a short set of names and sentence openings while using the opposite Shift key where comfortable. Then return to a normal passage and check whether the pause is less frequent. Avoid changing your keyboard, posture, test length, and speed target in the same session; otherwise it is difficult to identify what helped."
@@ -85,7 +85,7 @@ If a job listing specifies a minimum speed, treat that as the employer's require
         content: `Set a goal around a repeatable test rather than an unsupported population average. For example: “On the same three-minute test, improve my WPM while keeping accuracy at or above my current result.” If accuracy drops, reduce the pace and practise the keys that caused the errors using [typing practice](/typing-practice).
 
 Keep a small log with date, duration, WPM, accuracy, and any unusual test conditions. A few comparable sessions give more context than a single score.`
-      }
+      },
       {
         heading: "Why WPM benchmarks can be misleading",
         content: "A WPM figure is meaningful only when you know how it was measured. A short test with familiar words may produce a different result from a longer passage containing capitals, numbers, and punctuation. Typing sites may also use different rules for errors, corrections, and the characters included in their calculation.\n\nBefore comparing two scores, check four things:\n\n- **Duration:** A quick one-minute sprint and a longer sustained test measure different aspects of performance.\n- **Text difficulty:** Common words, unfamiliar vocabulary, numbers, and punctuation place different demands on the typist.\n- **Scoring method:** Some tests emphasize gross speed, while others subtract errors or count only correct progress.\n- **Accuracy:** A fast result with frequent mistakes may not be useful for the task you care about.\n\nThis is why a personal baseline from the same test can be more useful than a generic online ranking. If a school, employer, or assessment provider gives a required WPM, follow its stated test conditions rather than assuming another website's score is directly equivalent."
@@ -138,7 +138,7 @@ For example, if 98 printable keystrokes matched and 2 did not, accuracy is 98 ÷
         content: `A WPM score is not a direct measure of writing quality, reading speed, or performance on every keyboard. Text difficulty, duration, layout, and familiarity can affect a test. For a fair personal comparison, use a similar duration and test mode each time.
 
 Speedy Type also shows a points score. It combines WPM, accuracy, completed lines, and correct progress; it is a site-specific game score, not another WPM measure. Try a [timed typing test](/typing-test) to see the metrics together.`
-      }
+      },
       {
         heading: "Gross WPM, net WPM, and site-specific scores",
         content: "Typing websites do not all calculate speed in exactly the same way. A common convention treats five characters, including spaces, as one standard word. Some tests report gross WPM, which describes the amount typed before an error adjustment. Others report net WPM, which subtracts an error penalty. A site may also use its own rules for whether corrections restore progress or how incomplete text is handled.\n\nThat difference matters when comparing scores. A result of 50 WPM on one test may not be directly comparable with 50 WPM on another if the passages, durations, or formulas differ. Speedy Type's calculation is described above; use the same site and test mode when tracking your own trend. If you need to compare with an external assessment, read that assessment's scoring explanation first.\n\nAccuracy is a separate measure. It tells you how many printable attempts matched the target under the site's rules. A WPM figure alone cannot tell you whether the text was entered cleanly, and an accuracy percentage alone cannot tell you how quickly you progressed."
@@ -191,7 +191,7 @@ Pause when your hands feel tense. The aim of the drill is controlled movement, n
         content: `After practice, retake the same duration and mode. Look at WPM and accuracy together. If accuracy improves while WPM changes, that can still be useful progress; the immediate goal is to make the movement repeatable before adding pace.
 
 For desk setup, keep wrists in a neutral position and shoulders relaxed. OSHA explains keyboard placement and posture in its [computer workstation guidance](https://www.osha.gov/etools/computer-workstations/components/keyboards/). This is general workstation information, not medical advice.`
-      }
+      },
       {
         heading: "Build an error log that tells you what to practise",
         content: "A useful error log is short and specific. After a test, record the keys or situations that caused trouble instead of writing only “accuracy was low.” For example, note “missed spaces after commas,” “reached for P with the wrong finger,” or “pressed the neighboring key when typing quickly.” These observations point to a practice action.\n\nGroup errors into a few practical types:\n\n- **Key-location errors:** You are unsure where a letter or symbol sits.\n- **Finger-control errors:** You reach with a different finger or move your whole hand unnecessarily.\n- **Timing errors:** You press the next key before you have read or prepared the movement.\n- **Text-reading errors:** You skip a character, space, or punctuation mark while following the passage.\n- **Rushing errors:** Your pace increases beyond the level you can currently control.\n\nChoose the most frequent or disruptive pattern and practise it for a few minutes. Retest with similar text to see whether it returns. Do not assume every error has the same cause; a missed letter and an omitted space may need different drills."
@@ -242,7 +242,7 @@ Do not rush to cover every key in one sitting. Short practice with a clear targe
       {
         heading: "Step 3: Keep your eyes on the passage when ready",
         content: `It is normal to look down while learning. Try a few characters without looking, then pause and re-find the F and J markers if you lose your place. Increase the length only when that feels manageable. Your speed may vary while you are learning a new movement; use accuracy and comfort as useful checks rather than expecting a fixed timeline.`
-      }
+      },
       {
         heading: "Learn the finger map gradually",
         content: "Touch typing is easier to learn when you build a dependable starting position before adding every key. Place the left index finger on F and the right index finger on J, using the raised markers to confirm your position. Let the other fingers rest on the neighboring home-row keys and keep your thumbs near the space bar.\n\nFrom there, practise a small sequence and return your fingers to the home row after each reach. Add top-row keys only after you can find the starting position reliably. Then add bottom-row keys. The goal is not to memorize a complicated chart in one sitting; it is to build a repeatable movement from a stable starting point.\n\nKeyboard layouts and individual comfort can differ. Use the finger map as a guide, not as a reason to force a reach that feels awkward. If you lose your place, pause and reset using F and J rather than continuing with your hands displaced."
@@ -291,7 +291,7 @@ If you are learning, looking down to check a new key is not failure. Reduce glan
       {
         heading: "Notice what is actually slowing you down",
         content: `During a test, note whether pauses come from searching for keys, reading ahead, unfamiliar punctuation, or correcting mistakes. Each cause calls for a different drill. The [beginner touch-typing guide](/blog/touch-typing-for-beginners) covers the finger map; [accuracy practice](/typing-accuracy) helps when repeated errors are the main obstacle.`
-      }
+      },
       {
         heading: "Use F and J as a reset point, not a reason to panic",
         content: "The raised markers on F and J provide a tactile reference for returning to the home row. When you lose your place, pause, find those markers with your index fingers, and settle the other fingers beside them. This is more reliable than guessing where your hands have drifted.\n\nAt first, practise a short sequence while keeping your eyes on the text for only a few characters. If you make repeated errors, stop and check your hand position. You can look down to learn an unfamiliar key; the aim is to reduce unnecessary glances over time, not to make practice stressful. Covering your hands or deliberately typing in poor lighting is not necessary.\n\nBuild confidence by practising one row at a time. Use a [home-row or keyboard-row drill](/typing-practice), then try a short sentence that combines the keys. When the movement feels familiar, increase the length of the passage rather than immediately increasing speed."
@@ -339,7 +339,7 @@ If you are learning, looking down to check a new key is not failure. Reduce glan
       {
         heading: "Keep a simple practice log",
         content: `Record the date, drill, test duration, WPM, and accuracy. Add a short note such as “missed semicolon” or “lost rhythm after capitals.” After several sessions, use repeated notes to choose the next drill. Scores in Speedy Type are stored in your browser; clearing site data removes that history.`
-      }
+      },
       {
         heading: "A balanced 15-minute beginner session",
         content: "A useful beginner session moves from simple key-location practice to connected text. You do not need to spend all fifteen minutes taking timed tests. Instead, give each part a clear purpose:\n\n1. **2 minutes — Hand position:** Find F and J, place your fingers on the home row, and practise returning to the starting position.\n2. **4 minutes — One focused row:** Choose a home-row, top-row, or bottom-row drill in [typing practice](/typing-practice). Keep the movement controlled.\n3. **4 minutes — Letter combinations:** Practise short combinations that use the keys you just learned, then type them inside simple words.\n4. **3 minutes — Connected sentences:** Use a short passage with spaces and punctuation so the movement transfers into normal typing.\n5. **2 minutes — Review:** Note one key or transition that caused hesitation and choose it for the next session.\n\nAdjust the length if your hands become tired or tense. Consistent, focused practice is more useful than forcing a long session when concentration has dropped."
@@ -394,7 +394,7 @@ Try the row-specific sequences in [typing practice](/typing-practice). Work on o
       {
         heading: "Set up the keyboard comfortably",
         content: `Place the keyboard directly in front of you. Keep your shoulders relaxed, elbows near your body, and wrists in line with your forearms. Adjust chair or keyboard height if your wrists bend sharply to reach the keys. OSHA's [keyboard workstation guidance](https://www.osha.gov/etools/computer-workstations/components/keyboards/) discusses positioning and neutral wrist posture.`
-      }
+      },
       {
         heading: "How to practise a key without losing your home-row position",
         content: "When learning a new key, begin from the home row and make one deliberate reach. Press the target key, then return the finger to its starting position before repeating. This return movement matters: it helps you find the same reference point for the next attempt instead of allowing your hand to drift across the keyboard.\n\nPractise one key or small group at a time. For example, work on a top-row reach, then combine it with a familiar home-row letter in a short word. Once the movement feels consistent, add another key. Use the [typing practice page](/typing-practice) to select row-specific sequences and the [beginner touch-typing guide](/blog/touch-typing-for-beginners) to review hand placement.\n\nDo not force a strict finger assignment if it makes your hand twist or causes discomfort. Keyboard sizes, layouts, and hand comfort vary. The map is a starting point for consistent practice, not a rule that overrides comfortable movement."
@@ -446,7 +446,7 @@ Use the same test length and similar difficulty when comparing WPM and accuracy.
         content: `Choose a short session you can repeat. If you feel strained or start rushing, pause or switch to a simpler drill. Record what you practised and what caused errors; those notes help you decide what to work on next.
 
 For children and teens, age alone does not determine a useful target. Classroom instruction, prior keyboard use, language, test passage, and test method matter. See [typing speed by age](/blog/average-typing-speed-by-age) for why this page avoids a universal age chart.`
-      }
+      },
       {
         heading: "Milestones that are more useful than a promised deadline",
         content: "Instead of asking whether you should have learned touch typing by a particular day, check what you can do reliably. Useful milestones include finding the home row by touch, reaching common keys without searching for every one, typing a short sentence with fewer pauses, and maintaining a comfortable hand position through a longer passage.\n\nYou may reach these milestones at different rates. Prior keyboard habits, practice frequency, language, keyboard layout, and the amount of time spent learning each key all influence the process. A learner who already knows where the keys are may progress differently from someone starting from scratch. Neither needs to match an online timetable.\n\nKeep a short practice note after each session: what you practised, which keys caused hesitation, and what you want to repeat next time. This gives you a practical record of learning even when WPM changes slowly."
@@ -589,7 +589,7 @@ To understand how the score is calculated, read [how WPM is calculated](/blog/wp
 3. Aim for accuracy first, then add speed gradually ([how to increase typing speed](/blog/how-to-increase-typing-speed)).
 4. For children, mix practice with [typing games](/games) so sessions stay fun.
 5. Retest every week or two with the same test.`
-      }
+      },
       {
         heading: "How to use age and grade benchmarks responsibly",
         content: "A benchmark is a point of comparison, not a label for an individual learner. Grade-level figures can help a teacher plan practice or help a family understand a broad classroom target, but they cannot account for every student's prior keyboard experience, language, instruction, or access to a computer. Two learners of the same age may have very different opportunities to practise.\n\nBefore interpreting a result, check whether the benchmark describes a grade, an age band, a particular test, or a research sample. These are not interchangeable. The grade-level ranges above come from a typing education resource and are presented as broad classroom references; they should not be treated as population averages measured in a representative study of every child in that age group. The large volunteer study discussed above also has a specific sample and test design, so its average should not be generalized to all adults or children.\n\nFor a fair comparison, use the same test duration, similar passage difficulty, and the same scoring method. Record accuracy beside WPM. If a school or employer has its own test, use that organization's published conditions rather than converting another website's score into a pass-or-fail decision."
@@ -647,7 +647,7 @@ For example, if a 60-second run shows that you pause at commas, spend a few minu
       {
         heading: "Track progress fairly",
         content: `Keep the duration and difficulty similar between attempts. Compare several runs over time, and record what you practised. A short run can be affected by the particular text or a brief interruption, so avoid treating one score as a complete measure of skill.`
-      }
+      },
       {
         heading: "How to decide which metric to work on first",
         content: "Look at the pattern behind your result instead of choosing speed or accuracy as a permanent priority. If you repeatedly press neighboring keys, omit spaces, or lose your place, an accuracy-focused drill is likely to be more useful than trying to increase WPM. If your keystrokes are controlled but you pause between familiar words, a modest rhythm exercise may help.\n\nUse the purpose of the task as your guide. Entering a form, writing a paragraph, and completing a timed assessment may place different importance on speed and errors. For work where mistakes are costly, reliable text entry may matter more than a small increase in pace. For a timed test, you still need to understand the test's error rules and minimum requirements.\n\nAfter each attempt, identify one thing to practise. Use [typing accuracy practice](/typing-accuracy) when errors are the main issue, or [typing speed practice](/typing-speed) when you want to measure pace. Retest with similar text and compare both numbers."
@@ -697,7 +697,7 @@ Take a [typing test](/typing-test) using your usual method and note where you pa
 4. Compare a familiar passage with your normal approach after several practice sessions.
 
 You do not need to change your entire technique at once. If a new method causes discomfort, stop and reassess the keyboard position and movement.`
-      }
+      },
       {
         heading: "Compare the methods by task, not by a single speed claim",
         content: "Hunt-and-peck and touch typing describe different ways of locating keys, but neither label alone predicts a person's WPM. Someone who uses a small number of fingers may still type familiar words quickly, while someone learning a full finger map may pause as they build new movements. Task familiarity, keyboard layout, accuracy, and practice all influence the result.\n\nConsider what you type most often. Short messages on different devices may not require the same technique as long documents on a physical keyboard. If you want to keep your eyes on source text or practise a consistent finger map, touch typing may be a useful skill to develop. If your current method is comfortable and meets your needs, there may be no reason to change everything at once.\n\nTake a [typing test](/typing-test) using your usual method and note where you pause. That gives you a starting point for deciding whether a new technique addresses a real difficulty."
