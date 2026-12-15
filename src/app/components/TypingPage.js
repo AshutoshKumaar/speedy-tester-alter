@@ -288,7 +288,7 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
   };
 
   return (
-    <section id="typingPage" className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-7 sm:pt-10 pb-28 animate-page-settle" aria-label={`Active ${activityLabel.toLowerCase()}`}>
+    <section id="typingPage" className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-7 sm:pt-10 pb-8 animate-page-settle" aria-label={`Active ${activityLabel.toLowerCase()}`}>
       {/* Compact session header */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
         <div className="flex items-center gap-3 min-w-0">
@@ -325,6 +325,22 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
             onClick={handleSoundToggle}
             onKeyDown={(e) => e.stopPropagation()}
           >{selectedSound === "off" ? "Sound off" : "Sound on"}</button>
+        </div>
+      </div>
+
+      {/* Live performance metrics at the top for quick glance */}
+      <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl mx-auto mb-5">
+        <div className="rounded-2xl border border-slate-200 bg-white px-2 py-3 sm:py-3.5 text-center shadow-sm">
+          <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">WPM</span>
+          <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentWpm}</strong>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white px-2 py-3 sm:py-3.5 text-center shadow-sm">
+          <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">Accuracy</span>
+          <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentAccuracy}%</strong>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white px-2 py-3 sm:py-3.5 text-center shadow-sm">
+          <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">Score</span>
+          <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentScore}</strong>
         </div>
       </div>
 
@@ -414,21 +430,19 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
         </div>
       </div>
 
-      {/* Always-visible live stats dock */}
-      <div className="fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-2 pointer-events-none">
-        <div className="pointer-events-auto grid grid-cols-3 gap-2 sm:gap-3 max-w-xl mx-auto rounded-2xl border border-slate-200/80 bg-white/95 backdrop-blur-xl p-2 sm:p-3 shadow-[0_-8px_35px_rgba(15,23,42,0.10)]">
-          <div className="rounded-xl bg-slate-50 px-2 py-2 sm:py-2.5 text-center">
-            <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">WPM</span>
-            <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentWpm}</strong>
-          </div>
-          <div className="rounded-xl bg-slate-50 px-2 py-2 sm:py-2.5 text-center">
-            <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">Accuracy</span>
-            <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentAccuracy}%</strong>
-          </div>
-          <div className="rounded-xl bg-slate-50 px-2 py-2 sm:py-2.5 text-center">
-            <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">Score</span>
-            <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentScore}</strong>
-          </div>
+      {/* Live performance metrics at the top for quick glance */}
+      <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl mx-auto mb-5">
+        <div className="rounded-2xl border border-slate-200 bg-white px-2 py-3 sm:py-3.5 text-center shadow-sm">
+          <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">WPM</span>
+          <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentWpm}</strong>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white px-2 py-3 sm:py-3.5 text-center shadow-sm">
+          <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">Accuracy</span>
+          <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentAccuracy}%</strong>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white px-2 py-3 sm:py-3.5 text-center shadow-sm">
+          <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">Score</span>
+          <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentScore}</strong>
         </div>
       </div>
     </section>
