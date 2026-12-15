@@ -276,12 +276,6 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleKeyDown]);
 
-  useEffect(() => {
-    if (displayRef.current) {
-      displayRef.current.scrollTop = displayRef.current.scrollHeight;
-    }
-  }, [completedLines, currentIndex]);
-
   // Derived metrics without impure Date.now() in render
   const elapsedSeconds = hasStarted ? Math.max(1, duration - timeLeft) : 0;
   const minutes = Math.max(elapsedSeconds / 60, 1 / 60);
@@ -393,13 +387,6 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
                 ref={displayRef}
                 aria-label="Text to type"
               >
-                {completedLines.map((line, lineIdx) => (
-                  <div key={lineIdx} className="mb-2">
-                    {line.split("").map((char, charIdx) => (
-                      <span key={charIdx} className={isPadDark ? "text-emerald-400 font-semibold" : "text-emerald-600 font-semibold"}>{char}</span>
-                    ))}
-                  </div>
-                ))}
                 <div className="leading-relaxed">
                   {currentSentence.split("").map((char, charIdx) => {
                     let charStyle = isPadDark ? "text-slate-500 font-medium" : "text-slate-400 font-medium";
