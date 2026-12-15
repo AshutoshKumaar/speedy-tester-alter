@@ -398,7 +398,7 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
                   </svg>
                 </div>
                 <h2 className="text-xl font-black text-slate-900 font-mooli mb-2">Ready when you are</h2>
-                <p className="text-sm leading-6 text-slate-500 mb-5">Your timer starts with your first key. Focus on the text and find your rhythm.</p>
+                <p className="text-sm leading-6 text-slate-500 mb-5">Press any key or select Start practice to begin. Focus on the text and find your rhythm.</p>
                 <button
                   type="button"
                   className="w-full rounded-xl bg-slate-900 hover:bg-indigo-700 text-white font-bold text-sm px-6 py-3.5 shadow-md shadow-slate-900/10 transition-colors active:scale-[0.98]"
