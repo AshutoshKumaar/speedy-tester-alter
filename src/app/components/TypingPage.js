@@ -15,6 +15,7 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
 
   const themeName = themeData[selectedTheme]?.name || "Princess Castle";
   const [isPadDark, setIsPadDark] = useState(false);
+  const [isFocusMode, setIsFocusMode] = useState(false);
 
   // Active sentence configurations
   const sentenceList = sentenceOverrides?.length ? sentenceOverrides : (sentences[mode] || sentences.easy);
@@ -120,6 +121,8 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
   }, [activityLabel, duration, mode, themeName, onFinishTest]);
 
   const startTimer = useCallback(() => {
+    if (hasStartedRef.current) return;
+    setIsFocusMode(true);
     setHasStarted(true);
     hasStartedRef.current = true;
     timeLeftRef.current = duration;
@@ -142,6 +145,7 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
     startTimeRef.current = null;
     setHasStarted(false);
     hasStartedRef.current = false;
+    setIsFocusMode(false);
     setRoundFinished(false);
     roundFinishedRef.current = false;
     setCompletedLines([]);
@@ -194,6 +198,11 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
   const handleKeyDown = useCallback((e) => {
     if (roundFinishedRef.current) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    if (e.key === "Escape" && isFocusMode) {
+      setIsFocusMode(false);
+      return;
+    }
 
     if (e.key === "Backspace") {
       e.preventDefault();
@@ -260,7 +269,7 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
 
       playTone("wrong");
     }
-  }, [playTone, selectNextSentence, startTimer]);
+  }, [isFocusMode, playTone, selectNextSentence, startTimer]);
 
   useEffect(() => {
     window.addEventListener("keydown", handleKeyDown);
@@ -288,9 +297,9 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
   };
 
   return (
-    <section id="typingPage" className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-7 sm:pt-10 pb-8 animate-page-settle" aria-label={`Active ${activityLabel.toLowerCase()}`}>
+    <section id="typingPage" className={isFocusMode ? "fixed inset-0 z-[100] flex h-[100dvh] w-screen max-w-none flex-col overflow-hidden bg-slate-100 p-3 sm:p-5 lg:p-6" : "w-full max-w-6xl mx-auto px-4 sm:px-6 pt-7 sm:pt-10 pb-8 animate-page-settle"} aria-label={`Active ${activityLabel.toLowerCase()}`}>
       {/* Compact session header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
+      <div className={`flex flex-wrap items-center justify-between gap-3 sm:gap-4 ${isFocusMode ? "mb-3 shrink-0" : "mb-5"}`}>
         <div className="flex items-center gap-3 min-w-0">
           <button
             className="grid w-10 h-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors shrink-0"
@@ -309,6 +318,7 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          {isFocusMode && <button type="button" onClick={() => setIsFocusMode(false)} className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition-colors" aria-label="Exit focus mode">Exit focus</button>}
           <span className="rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 px-3 py-1.5 text-xs font-bold capitalize">{mode} mode</span>
           <button type="button" onClick={() => setIsPadDark((value) => !value)} aria-pressed={isPadDark} className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition-colors">{isPadDark ? "☀ Light pad" : "☾ Dark pad"}</button>
           <button
@@ -329,7 +339,7 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
       </div>
 
       {/* Game board */}
-      <div className="rounded-[28px] border border-slate-200 bg-white shadow-[0_18px_55px_rgba(15,23,42,0.08)] overflow-hidden">
+      <div className={`rounded-[28px] border border-slate-200 bg-white shadow-[0_18px_55px_rgba(15,23,42,0.08)] overflow-hidden ${isFocusMode ? "flex min-h-0 flex-1 flex-col" : ""}`}>
         <div className="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4 border-b border-slate-100 bg-slate-50/80">
           <div className="flex items-center gap-3 min-w-0">
             <div
@@ -370,7 +380,7 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
           <div id="progressBar" className="h-full bg-theme-main transition-all duration-300" style={{ width: `${currentProgress}%` }} />
         </div>
 
-        <div className={`relative min-h-[330px] sm:min-h-[390px] lg:min-h-[420px] px-5 sm:px-10 lg:px-14 py-9 sm:py-12 flex flex-col justify-center transition-colors duration-200 ${isPadDark ? "bg-slate-950" : "bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-50/70 via-white to-white"}`}>
+        <div className={`relative min-h-[330px] sm:min-h-[390px] lg:min-h-[420px] px-5 sm:px-10 lg:px-14 py-9 sm:py-12 flex flex-col justify-center transition-colors duration-200 ${isFocusMode ? "flex-1 min-h-0 py-6 sm:py-8 lg:py-10" : ""} ${isPadDark ? "bg-slate-950" : "bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-50/70 via-white to-white"}`}>
           <div className="max-w-4xl w-full mx-auto">
             <div className="flex items-center justify-between gap-3 mb-6">
               <span className={`text-[11px] font-extrabold uppercase tracking-[0.18em] ${isPadDark ? "text-slate-500" : "text-slate-400"}`}>Your passage</span>
@@ -379,7 +389,7 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
             <section className="quote-display select-none">
               <div
                 id="quoteDisplay"
-                className={`quote-display overflow-y-auto max-h-[270px] sm:max-h-[300px] font-mooli text-[23px] sm:text-[28px] lg:text-[32px] leading-[1.85] tracking-[0.015em] font-medium pr-2 select-none ${isPadDark ? "text-slate-300" : "text-slate-500"}`}
+                className={`quote-display overflow-y-auto ${isFocusMode ? "max-h-full text-[clamp(26px,3.2vw,42px)] leading-[1.9]" : "max-h-[270px] sm:max-h-[300px] text-[23px] sm:text-[28px] lg:text-[32px] leading-[1.85]"} font-mooli tracking-[0.015em] font-medium pr-2 select-none ${isPadDark ? "text-slate-300" : "text-slate-500"}`}
                 ref={displayRef}
                 aria-label="Text to type"
               >
