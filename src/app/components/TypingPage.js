@@ -380,7 +380,7 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
           <div id="progressBar" className="h-full bg-theme-main transition-all duration-300" style={{ width: `${currentProgress}%` }} />
         </div>
 
-        <div className={`relative min-h-[330px] sm:min-h-[390px] lg:min-h-[420px] px-5 sm:px-10 lg:px-14 py-9 sm:py-12 flex flex-col justify-center transition-colors duration-200 ${isFocusMode ? "flex-1 min-h-0 py-6 sm:py-8 lg:py-10" : ""} ${isPadDark ? "bg-slate-950" : "bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-50/70 via-white to-white"}`}>
+        <div className={`relative ${isFocusMode ? "flex-1 min-h-0 py-6 sm:py-8 lg:py-10" : "min-h-[330px] sm:min-h-[390px] lg:min-h-[420px] py-9 sm:py-12"} px-5 sm:px-10 lg:px-14 flex flex-col justify-center transition-colors duration-200 ${isPadDark ? "bg-slate-950" : "bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-50/70 via-white to-white"}`}>
           <div className="max-w-4xl w-full mx-auto">
             <div className="flex items-center justify-between gap-3 mb-6">
               <span className={`text-[11px] font-extrabold uppercase tracking-[0.18em] ${isPadDark ? "text-slate-500" : "text-slate-400"}`}>Your passage</span>
