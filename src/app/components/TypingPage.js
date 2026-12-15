@@ -430,21 +430,7 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
         </div>
       </div>
 
-      {/* Live performance metrics at the top for quick glance */}
-      <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl mx-auto mb-5">
-        <div className="rounded-2xl border border-slate-200 bg-white px-2 py-3 sm:py-3.5 text-center shadow-sm">
-          <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">WPM</span>
-          <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentWpm}</strong>
-        </div>
-        <div className="rounded-2xl border border-slate-200 bg-white px-2 py-3 sm:py-3.5 text-center shadow-sm">
-          <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">Accuracy</span>
-          <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentAccuracy}%</strong>
-        </div>
-        <div className="rounded-2xl border border-slate-200 bg-white px-2 py-3 sm:py-3.5 text-center shadow-sm">
-          <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400 mb-0.5">Score</span>
-          <strong className="block text-xl sm:text-2xl font-black font-mooli text-slate-900 tabular-nums">{currentScore}</strong>
-        </div>
-      </div>
+
     </section>
   );
 }
