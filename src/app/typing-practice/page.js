@@ -103,9 +103,12 @@ export default function TypingPracticePage() {
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 mt-2 mb-3 leading-tight">
             Free Online Typing Practice
           </h1>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mb-8">
-            Choose a keyboard area to practice, type its sample text, and review your speed and accuracy. You can change drills or session length at any time.
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mb-5">
+            Build confident touch-typing habits with focused home-row, top-row, bottom-row and number-key drills. Choose a session, practise in your browser, and review both WPM and accuracy.
           </p>
+          <a href="#practice-session" className="inline-flex items-center justify-center rounded-xl bg-theme-main px-6 py-3 text-sm font-extrabold text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-dark">
+            Start a free typing drill <span aria-hidden="true" className="ml-2">→</span>
+          </a>
 
           <section aria-labelledby="choose-drill-heading">
             <h2 id="choose-drill-heading" className="text-xl sm:text-2xl font-black text-slate-900 mb-2">
@@ -183,7 +186,7 @@ export default function TypingPracticePage() {
         </header>
       </div>
 
-      <section aria-labelledby="practice-session-heading">
+      <section id="practice-session" aria-labelledby="practice-session-heading">
         <div className="w-[min(1280px,calc(100%-36px))] mx-auto mb-4">
           <h2 id="practice-session-heading" className="text-2xl sm:text-3xl font-black text-slate-900">
             Practice: {currentDrillData.title}
