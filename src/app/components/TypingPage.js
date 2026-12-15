@@ -14,6 +14,8 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
   } = useTheme();
 
   const themeName = themeData[selectedTheme]?.name || "Princess Castle";
+  const [isPadDark, setIsPadDark] = useState(false);
+  const [isFocusMode, setIsFocusMode] = useState(false);
 
   // Active sentence configurations
   const sentenceList = sentenceOverrides?.length ? sentenceOverrides : (sentences[mode] || sentences.easy);
@@ -119,6 +121,8 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
   }, [activityLabel, duration, mode, themeName, onFinishTest]);
 
   const startTimer = useCallback(() => {
+    if (hasStartedRef.current) return;
+    setIsFocusMode(true);
     setHasStarted(true);
     hasStartedRef.current = true;
     timeLeftRef.current = duration;
@@ -141,6 +145,7 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
     startTimeRef.current = null;
     setHasStarted(false);
     hasStartedRef.current = false;
+    setIsFocusMode(false);
     setRoundFinished(false);
     roundFinishedRef.current = false;
     setCompletedLines([]);
@@ -193,6 +198,11 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
   const handleKeyDown = useCallback((e) => {
     if (roundFinishedRef.current) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    if (e.key === "Escape" && isFocusMode) {
+      setIsFocusMode(false);
+      return;
+    }
 
     if (e.key === "Backspace") {
       e.preventDefault();
@@ -259,18 +269,12 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
 
       playTone("wrong");
     }
-  }, [playTone, selectNextSentence, startTimer]);
+  }, [isFocusMode, playTone, selectNextSentence, startTimer]);
 
   useEffect(() => {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleKeyDown]);
-
-  useEffect(() => {
-    if (displayRef.current) {
-      displayRef.current.scrollTop = displayRef.current.scrollHeight;
-    }
-  }, [completedLines, currentIndex]);
 
   // Derived metrics without impure Date.now() in render
   const elapsedSeconds = hasStarted ? Math.max(1, duration - timeLeft) : 0;
@@ -287,158 +291,143 @@ export default function TypingPage({ duration, mode, sentenceOverrides, onFinish
   };
 
   return (
-    <section id="typingPage" className="max-w-5xl mx-auto px-4 py-8 animate-page-settle" aria-label={`Active ${activityLabel.toLowerCase()}`}>
-      <div className="flex flex-col md:flex-row justify-between items-center gap-4 bg-white/95 backdrop-blur border border-slate-200/80 px-6 py-4 rounded-3xl shadow-md mb-6">
-        <div className="flex items-center gap-4 w-full md:w-auto">
-          <button 
-            className="grid w-[38px] h-[34px] place-items-center border border-slate-250 rounded-xl bg-slate-50 hover:bg-slate-100 active:scale-95 transition-all shrink-0" 
-            type="button" 
-            onClick={onBackToTests} 
+    <section id="typingPage" className={isFocusMode ? "fixed inset-0 z-[100] flex h-[100dvh] w-screen max-w-none flex-col overflow-hidden bg-slate-100 p-3 sm:p-5 lg:p-6" : "w-full max-w-6xl mx-auto px-4 sm:px-6 pt-7 sm:pt-10 pb-8 animate-page-settle"} aria-label={`Active ${activityLabel.toLowerCase()}`}>
+      {/* Compact session header */}
+      <div className={`flex flex-wrap items-center justify-between gap-3 sm:gap-4 ${isFocusMode ? "mb-3 shrink-0" : "mb-5"}`}>
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            className="grid w-10 h-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors shrink-0"
+            type="button"
+            onClick={onBackToTests}
             onKeyDown={(e) => e.stopPropagation()}
             aria-label="Back to tests"
           >
-            <span className="w-2 h-2 border-l-2 border-b-2 border-slate-650 -rotate-45 translate-x-[1px]"></span>
+            <span className="w-2 h-2 border-l-2 border-b-2 border-current -rotate-45 translate-x-[1px]" />
           </button>
-          <strong id="testTitle" className="text-slate-800 font-black font-mooli text-lg truncate">
-            {`${duration / 60} Min ${activityLabel}`}
-          </strong>
-        </div>
-
-        <div className="flex items-center gap-3 w-full md:w-auto justify-end">
-          <span className="bg-slate-100 text-slate-600 font-mooli text-xs font-bold px-3 py-1.5 rounded-xl border border-slate-200 shrink-0 capitalize">
-            {mode} Mode
-          </span>
-          <span id="timer" className="text-lg font-bold font-mooli text-theme-dark bg-theme-soft/50 px-4 py-1.5 rounded-xl border border-theme-main/15 shadow-inner shrink-0">
-            {`${Math.floor(timeLeft / 60)}:${String(timeLeft % 60).padStart(2, "0")}`}
-          </span>
-          <button 
-            id="redoBtn" 
-            className="px-4 py-1.5 rounded-xl font-bold font-mooli text-xs text-slate-700 bg-white hover:bg-slate-50 border border-slate-250 active:scale-95 transition-all shrink-0"
-            type="button" 
-            onClick={() => resetTest(true)}
-            onKeyDown={(e) => e.stopPropagation()}
-          >
-            Redo
-          </button>
-          <button 
-            id="soundToggleBtn" 
-            className="px-4 py-1.5 rounded-xl font-bold font-mooli text-xs text-white bg-theme-main hover:bg-theme-main/90 border border-transparent shadow-sm active:scale-95 transition-all shrink-0"
-            type="button" 
-            onClick={handleSoundToggle}
-            onKeyDown={(e) => e.stopPropagation()}
-          >
-            {selectedSound === "off" ? "Sounds Off" : "Sounds On"}
-          </button>
-        </div>
-      </div>
-
-      <div className="w-full h-2.5 bg-slate-200/70 rounded-full overflow-hidden mb-8 border border-slate-350/15">
-        <div 
-          id="progressBar" 
-          className="h-full bg-theme-main transition-all duration-300 shadow-sm"
-          style={{ width: `${currentProgress}%` }}
-        />
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-8">
-        {/* World info card */}
-        <div className="lg:col-span-1 bg-white/95 backdrop-blur-md border border-slate-200/80 p-6 rounded-3xl shadow-md flex lg:flex-col items-center gap-4 text-left lg:text-center justify-center">
-          <div 
-            className="w-16 h-16 lg:w-20 lg:h-20 rounded-2xl bg-cover bg-center bg-slate-100 border border-slate-200/80 shadow-inner shrink-0"
-            style={{ backgroundImage: 'var(--avatar-image)' }}
-          />
-          <div className="flex-1 lg:flex-none flex flex-col justify-center min-w-0">
-            <p className="text-xxs uppercase tracking-wider text-slate-400 font-extrabold font-mooli leading-none mb-1">
-              Active World
-            </p>
-            <strong id="themeWorldName" className="text-slate-800 font-black font-mooli text-base truncate">
-              {themeName}
+          <div className="min-w-0">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">Typing session</p>
+            <strong id="testTitle" className="block text-slate-900 font-black font-mooli text-lg sm:text-xl truncate">
+              {duration / 60} Min {activityLabel}
             </strong>
           </div>
         </div>
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          {isFocusMode && <button type="button" onClick={() => setIsFocusMode(false)} className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition-colors" aria-label="Exit focus mode">Exit focus</button>}
+          <span className="rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 px-3 py-1.5 text-xs font-bold capitalize">{mode} mode</span>
+          <button type="button" onClick={() => setIsPadDark((value) => !value)} aria-pressed={isPadDark} className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition-colors">{isPadDark ? "☀ Light pad" : "☾ Dark pad"}</button>
+          <button
+            id="redoBtn"
+            className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition-colors"
+            type="button"
+            onClick={() => resetTest(true)}
+            onKeyDown={(e) => e.stopPropagation()}
+          >Redo</button>
+          <button
+            id="soundToggleBtn"
+            className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:bg-slate-50 transition-colors"
+            type="button"
+            onClick={handleSoundToggle}
+            onKeyDown={(e) => e.stopPropagation()}
+          >{selectedSound === "off" ? "Sound off" : "Sound on"}</button>
+        </div>
+      </div>
 
-        {/* Core typing block */}
-        <div className="lg:col-span-3 bg-white/95 backdrop-blur-md border-2 border-slate-200/80 rounded-3xl shadow-lg p-6 md:p-8 min-h-[220px] flex flex-col relative overflow-hidden justify-center">
-          <section className="quote-display select-none">
-            <div 
-              id="quoteDisplay" 
-              className="quote-display overflow-y-auto max-h-52 font-mooli text-lg md:text-2xl leading-relaxed text-slate-750 font-semibold pr-2 select-none" 
-              ref={displayRef}
-              aria-label="Text to type"
-            >
-              {/* Render completed lines */}
-              {completedLines.map((line, lineIdx) => (
-                <div key={lineIdx} className="mb-2">
-                  {line.split("").map((char, charIdx) => (
-                    <span key={charIdx} className="text-emerald-500 font-black tracking-wide border-b border-transparent">
-                      {char}
-                    </span>
-                  ))}
-                </div>
-              ))}
-
-              {/* Render active line */}
-              <div className="leading-relaxed">
-                {currentSentence.split("").map((char, charIdx) => {
-                  let charStyle = "text-slate-400 font-bold border-b border-transparent";
-                  if (charIdx < currentIndex) {
-                    charStyle = "text-emerald-500 font-black border-b border-transparent";
-                  } else if (charIdx === currentIndex) {
-                    charStyle = hasCurrentError 
-                      ? "text-rose-600 font-black bg-rose-100 px-0.5 rounded border-b-2 border-rose-500 animate-pulse" 
-                      : "text-theme-dark font-black bg-theme-soft/50 px-0.5 rounded border-b-2 border-theme-main animate-pulse";
-                  }
-                  return (
-                    <span key={charIdx} className={charStyle}>
-                      {char}
-                    </span>
-                  );
-                })}
+      {/* Game board */}
+      <div className={`rounded-[28px] border border-slate-200 bg-white shadow-[0_18px_55px_rgba(15,23,42,0.08)] overflow-hidden ${isFocusMode ? "flex min-h-0 flex-1 flex-col" : ""}`}>
+        <div className="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4 border-b border-slate-100 bg-slate-50/80">
+          <div className="flex items-center gap-3 min-w-0">
+            <div
+              className="w-11 h-11 rounded-2xl bg-cover bg-center bg-indigo-50 border border-white shadow-sm shrink-0"
+              style={{ backgroundImage: "var(--avatar-image)" }}
+              aria-hidden="true"
+            />
+            <div className="min-w-0">
+              <p className="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-slate-400 font-extrabold">Active world</p>
+              <strong id="themeWorldName" className="block text-slate-800 font-bold font-mooli text-base sm:text-lg truncate">{themeName}</strong>
+            </div>
+          </div>
+          <div className="flex flex-1 items-center justify-center gap-2 sm:gap-3 min-w-0">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <div className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-center shadow-sm min-w-[58px]">
+                <span className="block text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider text-slate-400">WPM</span>
+                <strong className="block text-base sm:text-lg leading-tight font-black font-mooli text-slate-900 tabular-nums">{currentWpm}</strong>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-center shadow-sm min-w-[68px]">
+                <span className="block text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider text-slate-400">Accuracy</span>
+                <strong className="block text-base sm:text-lg leading-tight font-black font-mooli text-slate-900 tabular-nums">{currentAccuracy}%</strong>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-center shadow-sm min-w-[62px]">
+                <span className="block text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider text-slate-400">Score</span>
+                <strong className="block text-base sm:text-lg leading-tight font-black font-mooli text-slate-900 tabular-nums">{currentScore}</strong>
               </div>
             </div>
-          </section>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-xs font-semibold text-slate-400 hidden sm:inline">Time left</span>
+            <span id="timer" className="tabular-nums rounded-2xl bg-slate-900 text-white px-3 sm:px-4 py-2 text-lg sm:text-2xl font-black font-mooli tracking-wider shadow-sm">
+              {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, "0")}
+            </span>
+          </div>
+        </div>
+
+        <div className="h-1.5 bg-slate-100">
+          <div id="progressBar" className="h-full bg-theme-main transition-all duration-300" style={{ width: `${currentProgress}%` }} />
+        </div>
+
+        <div className={`relative ${isFocusMode ? "flex-1 min-h-0 py-6 sm:py-8 lg:py-10" : "min-h-[330px] sm:min-h-[390px] lg:min-h-[420px] py-9 sm:py-12"} px-5 sm:px-10 lg:px-14 flex flex-col justify-center transition-colors duration-200 ${isPadDark ? "bg-slate-950" : "bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-50/70 via-white to-white"}`}>
+          <div className="max-w-4xl w-full mx-auto">
+            <div className="flex items-center justify-between gap-3 mb-6">
+              <span className={`text-[11px] font-extrabold uppercase tracking-[0.18em] ${isPadDark ? "text-slate-500" : "text-slate-400"}`}>Your passage</span>
+              <span className={`text-xs font-medium ${isPadDark ? "text-slate-500" : "text-slate-400"}`}>Type the highlighted character next</span>
+            </div>
+            <section className="quote-display select-none">
+              <div
+                id="quoteDisplay"
+                className={`quote-display overflow-y-auto ${isFocusMode ? "max-h-full text-[clamp(26px,3.2vw,42px)] leading-[1.9]" : "max-h-[270px] sm:max-h-[300px] text-[23px] sm:text-[28px] lg:text-[32px] leading-[1.85]"} font-mooli tracking-[0.015em] font-medium pr-2 select-none ${isPadDark ? "text-slate-300" : "text-slate-500"}`}
+                ref={displayRef}
+                aria-label="Text to type"
+              >
+                <div className="leading-relaxed">
+                  {currentSentence.split("").map((char, charIdx) => {
+                    let charStyle = isPadDark ? "text-slate-500 font-medium" : "text-slate-400 font-medium";
+                    if (charIdx < currentIndex) {
+                      charStyle = isPadDark ? "text-emerald-400 font-semibold" : "text-emerald-600 font-semibold";
+                    } else if (charIdx === currentIndex) {
+                      charStyle = hasCurrentError
+                        ? "text-rose-200 font-bold bg-rose-950 rounded-md ring-2 ring-rose-500"
+                        : isPadDark ? "text-white font-bold bg-indigo-700 rounded-md ring-2 ring-indigo-400" : "text-indigo-950 font-bold bg-indigo-100 rounded-md ring-2 ring-indigo-200";
+                    }
+                    return <span key={charIdx} className={charStyle}>{char}</span>;
+                  })}
+                </div>
+              </div>
+            </section>
+          </div>
 
           {!hasStarted && (
-            <div id="pauseToast" className="absolute inset-0 bg-slate-950/85 backdrop-blur-sm rounded-3xl flex flex-col items-center justify-center text-center p-6 z-10 transition-all">
-              <div className="max-w-xs text-white">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-12 h-12 text-[var(--theme-accent)] mb-4 animate-bounce mx-auto">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <p className="font-bold font-mooli text-sm leading-relaxed mb-4">
-                  The timer starts when you press any key. Type the text as fast as you can.
-                </p>
-                <button 
+            <div id="pauseToast" className={`absolute inset-0 z-10 flex items-center justify-center backdrop-blur-[3px] px-5 py-8 ${isPadDark ? "bg-slate-950/75" : "bg-white/75"}`}>
+              <div className={`w-full max-w-sm rounded-3xl border px-6 sm:px-8 py-7 text-center shadow-[0_18px_60px_rgba(30,41,59,0.16)] ${isPadDark ? "border-slate-700 bg-slate-900" : "border-white bg-white/95"}`}>
+                <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-indigo-50 text-indigo-600">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-6 w-6">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6l4 2m5-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                  </svg>
+                </div>
+                <h2 className={`text-xl font-black font-mooli mb-2 ${isPadDark ? "text-white" : "text-slate-900"}`}>Ready when you are</h2>
+                <p className={`text-sm leading-6 mb-5 ${isPadDark ? "text-slate-300" : "text-slate-500"}`}>Press any key or select Start practice to begin. Focus on the text and find your rhythm.</p>
+                <button
                   type="button"
-                  className="px-6 py-2.5 bg-white hover:bg-slate-100 text-slate-900 font-black font-mooli text-xs rounded-xl shadow active:scale-95 transition-all"
-                  onClick={() => {
-                    startTimer();
-                    window.focus();
-                  }}
+                  className="w-full rounded-xl bg-slate-900 hover:bg-indigo-700 text-white font-bold text-sm px-6 py-3.5 shadow-md shadow-slate-900/10 transition-colors active:scale-[0.98]"
+                  onClick={() => { startTimer(); window.focus(); }}
                   onKeyDown={(e) => e.stopPropagation()}
-                >
-                  Ready to Start!
-                </button>
+                >Start practice</button>
+                <p className={`mt-3 text-[11px] font-medium ${isPadDark ? "text-slate-500" : "text-slate-400"}`}>Or simply press any key to begin</p>
               </div>
             </div>
           )}
         </div>
       </div>
 
-      {/* Real-time stats display under board */}
-      <div className="grid grid-cols-3 gap-4 max-w-xl mx-auto">
-        <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 py-4 px-5 rounded-2xl shadow-sm text-center flex flex-col justify-center items-center group hover:shadow">
-          <span className="text-xxs font-extrabold font-mooli uppercase tracking-wider text-slate-500 mb-0.5">WPM</span>
-          <strong className="text-xl sm:text-2xl font-black font-mooli text-slate-800">{currentWpm}</strong>
-        </div>
-        <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 py-4 px-5 rounded-2xl shadow-sm text-center flex flex-col justify-center items-center group hover:shadow">
-          <span className="text-xxs font-extrabold font-mooli uppercase tracking-wider text-slate-500 mb-0.5">Accuracy</span>
-          <strong className="text-xl sm:text-2xl font-black font-mooli text-slate-800">{currentAccuracy}%</strong>
-        </div>
-        <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 py-4 px-5 rounded-2xl shadow-sm text-center flex flex-col justify-center items-center group hover:shadow">
-          <span className="text-xxs font-extrabold font-mooli uppercase tracking-wider text-slate-500 mb-0.5">Score</span>
-          <strong className="text-xl sm:text-2xl font-black font-mooli text-slate-800">{currentScore}</strong>
-        </div>
-      </div>
+
     </section>
   );
 }

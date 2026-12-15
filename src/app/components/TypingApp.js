@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useTheme } from "../ThemeContext";
@@ -35,6 +35,7 @@ export default function TypingApp({
 }) {
   const { selectTheme, saveScore } = useTheme();
   const pathname = usePathname();
+  const resultsSectionRef = useRef(null);
 
   // Test parameters
   const [testDuration, setTestDuration] = useState(defaultDuration);
@@ -73,8 +74,13 @@ export default function TypingApp({
     saveScore(result);
     setLastResult(result);
     setCurrentView("results");
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  useEffect(() => {
+    if (currentView === "results") {
+      resultsSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [currentView, lastResult]);
 
   const handleTakeAgain = () => {
     setTestSessionKey((prev) => prev + 1);
@@ -120,13 +126,15 @@ export default function TypingApp({
         />
       )}
       {currentView === "results" && (
-        <ResultsPage
-          result={lastResult}
-          activityLabel={activityLabel}
-          headingLevel={resultsHeadingLevel}
-          onTakeAgain={handleTakeAgain}
-          onBackToTests={handleBackToTests}
-        />
+        <div ref={resultsSectionRef}>
+          <ResultsPage
+            result={lastResult}
+            activityLabel={activityLabel}
+            headingLevel={resultsHeadingLevel}
+            onTakeAgain={handleTakeAgain}
+            onBackToTests={handleBackToTests}
+          />
+        </div>
       )}
     </div>
   );
