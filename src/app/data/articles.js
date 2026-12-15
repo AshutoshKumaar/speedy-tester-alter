@@ -433,17 +433,17 @@ For children and teens, age alone does not determine a useful target. Classroom 
   },
   {
     slug: "average-typing-speed-by-age",
-    title: "Average Typing Speed by Age: WPM for Kids & Adults",
-    description: "Average typing speed by age: about 2-5 WPM in kindergarten, 30-40 WPM in high school and 40+ for adults. See benchmarks, studies and how to test yourself.",
+    title: "Average Typing Speed by Age: WPM Chart for Kids & Adults",
+    description: "See typing speed benchmarks for kids, teens and adults, including grade-level WPM ranges, accuracy targets and a free test to check your own speed.",
     publishedAt: "2026-09-30",
-    updatedAt: "2026-11-25",
+    updatedAt: "2026-12-15",
     readTime: "5 min read",
     category: "Benchmarks & Standards",
-    excerpt: "School-age typists move from 2-5 WPM in kindergarten to 30-40 WPM in high school, and adults are typically 40+ WPM. Here are the benchmarks, what the studies actually show, and how to test yourself.",
+    excerpt: "Explore grade-level typing benchmarks, understand what the research does—and does not—say about age, and check your own WPM and accuracy with a free test.",
     sections: [
       {
-        heading: "Average typing speed by age: the quick answer",
-        content: `School-age typists build up from a few words per minute (WPM) in kindergarten to around 30-40 WPM by high school, and adults are typically listed at 40+ WPM. These are the grade-level averages published by [Typing.com](https://support.typing.com/en/articles/9045953), with approximate US ages added for convenience:
+        heading: "Typing speed by age: a quick benchmark guide",
+        content: `Typing speed changes with experience, instruction and practice, so there is no single WPM target that every person of the same age should meet. The ranges below are grade-level benchmarks published by [Typing.com](https://support.typing.com/en/articles/9045953); the age bands are approximate US grade-to-age mappings, not age-specific results from a population-wide study:
 
 - **Kindergarten (about 5-6 years):** 2-5 WPM
 - **1st grade (about 6-7 years):** 5-7 WPM
@@ -453,7 +453,7 @@ For children and teens, age alone does not determine a useful target. Classroom 
 - **Grades 9-12 (about 14-18 years):** 30-40 WPM
 - **College and adults (18+):** 40+ WPM
 
-Treat these as planning ranges, not pass or fail marks. Your speed also depends on the test, the keyboard, your practice history and how strictly errors are counted.`
+Use these figures as broad classroom planning references, not pass-or-fail standards or medical/developmental milestones. The source reports grade-level targets rather than a representative study of every age group. Your result also depends on the test passage, keyboard, practice history and scoring method. Take a [free online typing test](/typing-test) to establish your own baseline, then use [focused typing practice](/typing-practice) to work on the keys that slow you down.`
       },
       {
         heading: "What larger studies say about teen and adult typing",
