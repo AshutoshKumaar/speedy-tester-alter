@@ -124,17 +124,17 @@ export default function TypingApp({
           onFinishTest={handleFinishTest}
           onBackToTests={handleBackToTests}
         />
-        </div>
       )}
       {currentView === "results" && (
         <div ref={resultsSectionRef}>
-        <ResultsPage
-          result={lastResult}
-          activityLabel={activityLabel}
-          headingLevel={resultsHeadingLevel}
-          onTakeAgain={handleTakeAgain}
-          onBackToTests={handleBackToTests}
-        />
+          <ResultsPage
+            result={lastResult}
+            activityLabel={activityLabel}
+            headingLevel={resultsHeadingLevel}
+            onTakeAgain={handleTakeAgain}
+            onBackToTests={handleBackToTests}
+          />
+        </div>
       )}
     </div>
   );
